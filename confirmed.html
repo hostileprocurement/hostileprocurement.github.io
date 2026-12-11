@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hostile Procurement // Confirmed</title>
+  <meta name="description" content="Hostile Procurement. Confirmed. You're on the list for drop alerts.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070707">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <style>
+    @font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-Black.ttf") format("truetype"); font-weight: 900; font-display: swap; }
+    @font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+
+    :root {
+      --bg: #070707;
+      --panel: #0b0b0b;
+      --ink: #f2f2f0;
+      --muted: #8d8d8a;
+      --line: #2a2a28;
+      --line-strong: #4a4a46;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* outer stitched frame, like a patch border */
+    .frame {
+      position: fixed; inset: 14px;
+      border: 1px solid var(--line);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .frame::before {
+      content: ""; position: absolute; inset: 5px;
+      border: 1px dashed #232321;
+    }
+    .corner { position: absolute; width: 22px; height: 22px; border: 0 solid var(--ink); }
+    .corner.tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+    .corner.tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+    .corner.bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+    .corner.br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+    .page {
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 34px 44px 30px;
+    }
+
+    /* top rail */
+    .rail {
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 600; font-size: 15px; letter-spacing: 0.32em;
+      color: var(--muted); text-transform: uppercase;
+      padding: 0 6px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .rail .dot { display: inline-block; width: 7px; height: 7px; background: var(--ink); margin-right: 12px; vertical-align: 1px; }
+    .rail .tag { color: var(--muted); }
+
+    /* centered confirmation block */
+    .confirm {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 6px;
+    }
+    .mark { display: flex; justify-content: center; align-items: center; }
+    .mark img { width: min(26vh, 220px); height: auto; display: block; }
+
+    .eyebrow {
+      margin: 22px 0 14px;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      font-weight: 600; font-size: 16px; letter-spacing: 0.42em;
+      color: var(--muted); text-transform: uppercase;
+    }
+    /* cancel trailing letter-spacing so the line stays optically centered */
+    .eyebrow span { margin-right: -0.42em; }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 34px; height: 2px; background: var(--muted); }
+
+    h1 {
+      margin: 0;
+      font-weight: 900;
+      font-size: clamp(52px, 6vw, 88px);
+      line-height: 0.86;
+      letter-spacing: 0.005em;
+      text-transform: uppercase;
+    }
+    h1 span { display: block; }
+
+    .sub {
+      margin: 16px 0 0;
+      font-weight: 500; font-size: 22px; letter-spacing: 0.14em;
+      color: #c4c4c0;
+    }
+
+    .rule { height: 3px; background: var(--ink); margin: 24px 0 20px; width: 100%; max-width: 520px; }
+
+    .social {
+      display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      min-width: 210px; padding: 14px 22px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      font-weight: 700; font-size: 22px; letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .btn svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+    .btn small {
+      display: block; font-weight: 500; font-size: 14px; letter-spacing: 0.12em;
+      color: var(--muted); text-transform: lowercase; margin-top: 1px;
+      text-align: left;
+    }
+    .btn:hover, .btn:focus-visible { background: var(--ink); color: #070707; border-color: var(--ink); outline: none; }
+    .btn:hover small, .btn:focus-visible small { color: #3a3a38; }
+
+    .back {
+      margin-top: 20px;
+      display: inline-block;
+      font-weight: 600; font-size: 15px; letter-spacing: 0.32em;
+      color: var(--muted); text-transform: uppercase;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--line-strong);
+      transition: color .15s, border-color .15s;
+    }
+    .back:hover, .back:focus-visible { color: var(--ink); border-color: var(--ink); outline: none; }
+
+    /* bottom rail */
+    .foot {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--line);
+      padding: 14px 6px 0;
+      font-weight: 600; font-size: 15px; letter-spacing: 0.32em;
+      color: var(--muted); text-transform: uppercase;
+    }
+
+    @media (max-width: 860px) {
+      .frame { inset: 9px; }
+      .frame::before { inset: 4px; }
+      .page { padding: 24px 24px 22px; }
+      .rail { font-size: 12px; letter-spacing: 0.26em; padding-bottom: 10px; }
+      .confirm { padding: 18px 0 16px; }
+      .mark img { width: min(56vw, 28svh, 240px); }
+      .eyebrow { font-size: 13px; letter-spacing: 0.36em; gap: 10px; margin: 22px 0 12px; }
+      .eyebrow span { margin-right: -0.36em; }
+      .eyebrow::before, .eyebrow::after { width: 22px; }
+      h1 { font-size: clamp(46px, 13.4vw, 64px); line-height: 0.88; }
+      .sub { font-size: 18px; letter-spacing: 0.1em; margin-top: 16px; }
+      .rule { margin: 22px auto 18px; max-width: 280px; height: 2px; }
+      .social { flex-direction: column; gap: 10px; width: 100%; }
+      .btn { width: 100%; min-width: 0; justify-content: center; font-size: 20px; padding: 12px 18px; }
+      .back { margin-top: 22px; font-size: 13px; letter-spacing: 0.28em; }
+      .foot { font-size: 11px; letter-spacing: 0.2em; padding-top: 10px; white-space: nowrap; gap: 12px; }
+      .foot span { white-space: nowrap; }
+    }
+    @media (max-width: 860px) and (max-height: 720px) {
+      .page { padding: 20px 22px 18px; }
+      .confirm { padding: 12px 0 10px; }
+      .mark img { width: min(40vw, 20svh, 160px); }
+      .eyebrow { margin: 14px 0 8px; }
+      h1 { font-size: clamp(40px, 12.5vw, 54px); }
+      .sub { margin-top: 12px; font-size: 16px; }
+      .rule { margin: 14px auto 12px; }
+      .btn { padding: 9px 16px; }
+      .back { margin-top: 16px; }
+    }
+    @media (max-width: 860px) and (max-height: 660px) {
+      .mark img { width: min(32vw, 16svh, 120px); }
+      .confirm { padding: 10px 0 8px; }
+      .eyebrow { margin: 10px 0 6px; }
+      .sub { margin-top: 10px; }
+      .rule { margin: 12px auto 10px; }
+      .social { gap: 8px; }
+      .back { margin-top: 12px; }
+    }
+    @media (min-width: 861px) and (max-height: 790px) {
+      .page { padding: 28px 44px 24px; }
+      .mark img { width: min(23vh, 185px); }
+      .eyebrow { margin: 16px 0 10px; }
+      h1 { font-size: clamp(50px, 5.6vw, 76px); }
+      .sub { margin-top: 12px; }
+      .rule { margin: 18px 0 16px; }
+      .back { margin-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame" aria-hidden="true">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+  </div>
+
+  <div class="page">
+    <header class="rail">
+      <span><i class="dot"></i>hostileprocurement.com</span>
+      <span class="tag">confirmed</span>
+    </header>
+
+    <main class="confirm">
+      <div class="mark">
+        <img src="assets/hp_dagger_lockup.png" alt="Hostile Procurement: dagger over the wordmark, HOSTIS · PRAEDA">
+      </div>
+      <p class="eyebrow"><span>drop alerts</span></p>
+      <h1>
+        <span>confirmed.</span>
+        <span>you're on the list.</span>
+      </h1>
+      <p class="sub">drop alerts locked in. stand by for the next lot.</p>
+      <div class="rule" aria-hidden="true"></div>
+      <nav class="social" aria-label="Social links">
+        <a class="btn" href="https://www.tiktok.com/@hostileprocurement" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.06-2.82h-3.2v12.86a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.77.12V9.99a5.8 5.8 0 0 0-.77-.05 5.78 5.78 0 1 0 5.78 5.78V8.96a7.4 7.4 0 0 0 4.32 1.39V7.15a4.28 4.28 0 0 1-3.24-1.33z"/></svg>
+          <span>tiktok<small>@hostileprocurement</small></span>
+        </a>
+        <a class="btn" href="https://www.instagram.com/hostile.procurement/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 5.68a4.16 4.16 0 1 0 0 8.32 4.16 4.16 0 0 0 0-8.32zm0 6.86a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4zm5.3-7.03a.97.97 0 1 1-1.94 0 .97.97 0 0 1 1.94 0z"/></svg>
+          <span>instagram<small>@hostile.procurement</small></span>
+        </a>
+      </nav>
+      <a class="back" href="/">return to site</a>
+    </main>
+
+    <footer class="foot">
+      <span>hostis · praeda</span>
+      <span>© 2026 hostile procurement</span>
+    </footer>
+  </div>
+</body>
+</html>
