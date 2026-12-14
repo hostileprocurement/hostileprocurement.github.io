@@ -598,3 +598,10 @@ body.home .rail, body.home .foot { text-shadow: 0 1px 12px rgba(0,0,0,.9); }
   body.inner.drop-page .site-foot, body.inner.feed-page .site-foot { margin-top: 28px; padding-bottom: 26px; }
   .drop-page .card-art { height: clamp(180px, calc(100svh - 690px), 360px); }
 }
+
+/* ============================================================
+   draft-v7: About page reading copy in sentence case
+   (scoped to About body copy only; display headlines stay uppercase)
+   ============================================================ */
+.about .about-hero .lede { text-transform: none; }
+.about .stand h3 { text-transform: none; }
