@@ -496,8 +496,7 @@ body.inner .site-foot { margin-top: 56px; }
 body.inner .sec { padding-top: 40px; }
 body.inner .alerts-bar { margin-top: 72px; }
 
-/* feed page: keep the four tiles inside one desktop screen */
-.feed-page .feed { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* feed page: balanced 3x2 grid on desktop, 2x3 on mobile */
 
 @media (max-width: 860px) {
   .menu-btn, .menu-close { font-size: 13px; letter-spacing: 0.24em; gap: 9px; padding: 6px 10px 6px 12px; margin-top: -6px; margin-bottom: -6px; }
@@ -522,8 +521,8 @@ body.inner .alerts-bar { margin-top: 72px; }
   .drop-page .card-art { aspect-ratio: auto; height: clamp(220px, calc(100svh - 620px), 400px); }
   .drop-page .alerts-bar, .feed-page .alerts-bar { margin-top: 36px; }
   .drop-page .site-foot, .feed-page .site-foot { margin-top: 32px; }
-  .feed-page .feed { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .feed-page .tile { aspect-ratio: auto; height: clamp(240px, calc(100svh - 560px), 420px); }
+  .feed-page .feed { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .feed-page .tile { aspect-ratio: 4 / 5; height: auto; }
   body.inner .alerts-bar { margin-top: 56px; }
 }
 
