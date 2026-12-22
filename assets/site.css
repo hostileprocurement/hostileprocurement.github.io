@@ -1041,3 +1041,16 @@ html.rv body.home-b .home-bg::before { transform: translate3d(0, var(--hp-shift,
   html.rv body.home-b .home-below .showcase::before { transform: none !important; transition: none !important; }
   html.rv body.home-b .home-bg::before { transform: none !important; }
 }
+
+/* ============================================================
+   brand marks (draft, dec 22): locked HP monogram (v12 01 Broad Blade Split)
+   as the compact stamp in the top rail, replacing the small square dot.
+   ============================================================ */
+.rail .rail-mono {
+  display: inline-block; width: 25px; height: 23px;
+  margin-right: 12px; vertical-align: -6px;
+  opacity: .92;
+}
+@media (max-width: 860px) {
+  .rail .rail-mono { width: 21px; height: 20px; margin-right: 10px; vertical-align: -5px; }
+}
