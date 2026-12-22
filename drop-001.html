@@ -5,10 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Drop 001 — Hostile Procurement</title>
   <meta name="description" content="Hostile Procurement. Drop 001. First patches and slaps. Coming soon.">
+  <link rel="canonical" href="https://hostileprocurement.com/drop-001.html">
+  <meta property="og:site_name" content="Hostile Procurement">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hostileprocurement.com/drop-001.html">
+  <meta property="og:title" content="Drop 001 — Hostile Procurement">
+  <meta property="og:description" content="Hostile Procurement. Drop 001. First patches and slaps. Coming soon.">
+  <meta property="og:image" content="https://hostileprocurement.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hostile Procurement dagger logo with the wordmark and HOSTIS · PRAEDA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Drop 001 — Hostile Procurement">
+  <meta name="twitter:description" content="Hostile Procurement. Drop 001. First patches and slaps. Coming soon.">
+  <meta name="twitter:image" content="https://hostileprocurement.com/assets/og-card.png">
   <meta name="theme-color" content="#070707">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=4">
+  <style>
+    /* dec 22 draft: waitlist form above the fold; pieces sit below it */
+    .drop-page .page-head { padding-bottom: 0; }
+    .drop-page .alerts-bar { margin-top: 28px; }
+    .drop-page .drop-pieces { padding-top: 40px; }
+    @media (max-width: 720px) { .drop-page .alerts-bar { margin-top: 22px; } .drop-page .drop-pieces { padding-top: 32px; } }
+  </style>
 </head>
 <body class="inner drop-page">
   <div class="frame" aria-hidden="true">
@@ -25,8 +46,29 @@
     <div class="page-main">
     <!-- drop 001 -->
     <section class="sec page-sec" id="drop" aria-labelledby="drop-h">
-      <header class="sec-head page-head"><h1 id="drop-h">drop 001</h1><span class="aside">coming soon</span></header>
-      <p class="intro">first patches and slaps. not for sale yet.</p>
+      <header class="sec-head page-head"><h1 id="drop-h">drop 001</h1><span class="aside">limited run</span></header>
+    </section>
+
+    <div class="alerts-bar">
+      <span class="stage-corner tl"></span><span class="stage-corner tr"></span><span class="stage-corner bl"></span><span class="stage-corner br"></span>
+      <div>
+        <h2>drop alerts</h2>
+        <p>24-hour early access for the waitlist.</p>
+      </div>
+      <div class="alerts" id="lot-alerts-2" data-alerts>
+        <form class="alerts-form" action="https://app.kit.com/forms/10320106/subscriptions" method="post" data-sv-form="10320106" data-uid="681e9081be" data-format="inline" data-version="5" novalidate aria-label="drop alerts">
+          <div class="alerts-row">
+            <label class="sr-only" for="alerts-email-2">email address</label>
+            <input id="alerts-email-2" name="email_address" type="email" inputmode="email" autocomplete="email" placeholder="email address" required>
+            <button type="submit">notify me</button>
+          </div>
+          <p class="alerts-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="privacy-note">We only use your email for drop alerts. <a href="/privacy.html">Privacy</a></p>
+      </div>
+    </div>
+
+    <section class="sec page-sec drop-pieces" aria-label="drop 001 pieces">
       <div class="cards">
         <article class="card">
           <div class="card-art"><span class="stage-corner tl"></span><span class="stage-corner tr"></span><span class="stage-corner bl"></span><span class="stage-corner br"></span><img src="assets/patches/01_blade_blk.png" alt="The Blade: die-cut dagger patch" width="367" height="1177"></div>
@@ -44,30 +86,12 @@
     </section>
     </div>
 
-    <div class="alerts-bar">
-      <span class="stage-corner tl"></span><span class="stage-corner tr"></span><span class="stage-corner bl"></span><span class="stage-corner br"></span>
-      <div>
-        <h2>drop alerts</h2>
-        <p>first word on drop 001.</p>
-      </div>
-      <div class="alerts" id="lot-alerts-2" data-alerts>
-        <p class="alerts-label" id="alerts-label-2"><span class="lbl lbl-a">drop</span><img class="dagger" src="assets/hp_dagger_icon.svg" alt="" aria-hidden="true" width="6" height="22"><span class="lbl">alerts</span></p>
-        <form class="alerts-form" action="https://app.kit.com/forms/10320106/subscriptions" method="post" data-sv-form="10320106" data-uid="681e9081be" data-format="inline" data-version="5" novalidate aria-labelledby="alerts-label-2">
-          <div class="alerts-row">
-            <label class="sr-only" for="alerts-email-2">email address</label>
-            <input id="alerts-email-2" name="email_address" type="email" inputmode="email" autocomplete="email" placeholder="email address" required>
-            <button type="submit">notify me</button>
-          </div>
-          <p class="alerts-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
   </div>
 
   <footer class="site-foot">
     <div class="foot">
       <span>hostis · praeda</span>
-      <span></span>
+      <span class="foot-links"><a class="foot-link" href="mailto:hostileprocurement@gmail.com">contact</a><a class="foot-link" href="/privacy.html">privacy</a></span>
       <span>© 2026 hostile procurement</span>
     </div>
   </footer>
@@ -122,5 +146,9 @@
     })();
   </script>
   <script src="assets/js/menu.js" defer></script>
+  <!-- Cloudflare Web Analytics: uncomment & insert token after Derek approves free CF setup.
+       Cookie-free, no personal data. See ANALYTICS-AND-UTM.md. Do not enable before privacy.html is updated.
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "CF_BEACON_TOKEN_GOES_HERE"}'></script>
+  -->
 </body>
 </html>
