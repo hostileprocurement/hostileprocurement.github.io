@@ -4,11 +4,11 @@
    relative *.html links and extensionless GitHub Pages paths (/about, /drop-001). */
 (function () {
   var PAGES = [
-    { key: "home",     label: "home",     href: "index.html" },
-    { key: "drop-001", label: "drop 001", href: "drop-001.html" },
-    { key: "updates",  label: "updates",  href: "updates.html" },
-    { key: "feed",     label: "feed",     href: "feed.html" },
-    { key: "about",    label: "about",    href: "about.html" }
+    { key: "home",     label: "home",     href: "/index.html" },
+    { key: "drop-001", label: "drop 001", href: "/drop-001.html" },
+    { key: "updates",  label: "updates",  href: "/updates.html" },
+    { key: "feed",     label: "feed",     href: "/feed.html" },
+    { key: "about",    label: "about",    href: "/about.html" }
   ];
 
   function currentKey() {
@@ -48,6 +48,10 @@
       '<div class="menu-social">' +
         '<a href="https://www.tiktok.com/@hostileprocurement" target="_blank" rel="noopener">tiktok</a>' +
         '<a href="https://www.instagram.com/hostile.procurement/" target="_blank" rel="noopener">instagram</a>' +
+      '</div>' +
+      '<div class="menu-social menu-extra">' +
+        '<a href="mailto:hostileprocurement@gmail.com">contact</a>' +
+        '<a href="/privacy.html">privacy</a>' +
       '</div>' +
       '<p class="menu-motto">hostis · praeda</p>' +
     '</div>';
