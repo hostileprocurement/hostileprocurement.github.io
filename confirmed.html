@@ -7,7 +7,9 @@
   <meta name="description" content="Hostile Procurement. Confirmed. You're on the list for drop alerts.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#070707">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" href="assets/hp_monogram_white_tight.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <style>
     @font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-Black.woff2") format("woff2"), url("fonts/BarlowCondensed-Black.ttf") format("truetype"); font-weight: 900; font-display: swap; }
@@ -66,6 +68,19 @@
     }
     .rail .dot { display: inline-block; width: 7px; height: 7px; background: var(--ink); margin-right: 12px; vertical-align: 1px; }
     .rail .tag { color: var(--muted); }
+
+/* ============================================================
+   brand marks (draft, dec 22): locked HP monogram (v12 01 Broad Blade Split)
+   as the compact stamp in the top rail, replacing the small square dot.
+   ============================================================ */
+.rail .rail-mono {
+  display: inline-block; width: 25px; height: 23px;
+  margin-right: 12px; vertical-align: -6px;
+  opacity: .92;
+}
+@media (max-width: 860px) {
+  .rail .rail-mono { width: 21px; height: 20px; margin-right: 10px; vertical-align: -5px; }
+}
 
     /* centered confirmation block */
     .confirm {
@@ -214,7 +229,7 @@
 
   <div class="page">
     <header class="rail">
-      <span><i class="dot"></i>hostileprocurement.com</span>
+      <span><img class="rail-mono" src="assets/hp_monogram_white_tight.svg" alt="" aria-hidden="true" width="26" height="24">hostileprocurement.com</span>
       <span class="tag">confirmed</span>
     </header>
 
