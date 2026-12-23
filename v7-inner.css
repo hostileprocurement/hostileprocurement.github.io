@@ -1,0 +1,49 @@
+/* inner-page headers: one still per page, fading into #070707. */
+body.inner.has-ih { position: relative; background: #070707; }
+.ih {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: var(--ih-h, 600px);
+  z-index: 0; overflow: hidden; pointer-events: none;
+  background: #070707;
+}
+.ih picture, .ih img { display: block; width: 100%; height: 100%; }
+.ih img {
+  object-fit: cover;
+  object-position: var(--ih-pos, 50% 50%);
+  filter: brightness(1.04) contrast(1.04);
+}
+.ih::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7,7,7,.50) 0%, rgba(7,7,7,.10) 16%, rgba(7,7,7,0) 34%, rgba(7,7,7,.18) 58%, rgba(7,7,7,.78) 84%, #070707 100%);
+}
+body.inner.has-ih .wrap, body.inner.has-ih .site-foot { position: relative; z-index: 1; }
+body.inner.has-ih .rail.top { color: #d6d6d2; text-shadow: 0 1px 10px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.7); border-bottom-color: rgba(255,255,255,.22); }
+body.inner.has-ih .rail.top .menu-btn { color: #f2f2f0; }
+body.inner.has-ih .page-head h1,
+body.inner.has-ih .about-hero h1,
+body.inner.has-ih .about-hero .lede { text-shadow: 0 2px 18px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.7); }
+body.inner.has-ih .page-head .aside { color: #cfcfcb; text-shadow: 0 1px 10px rgba(0,0,0,.9); }
+
+/* per-page framing */
+.pg-drop  { --ih-h: 560px; --ih-pos: 30% 8%; }
+.pg-feed  { --ih-h: 600px; --ih-pos: 38% 12%; }
+.pg-upd   { --ih-h: 600px; --ih-pos: 60% 0%; }
+.pg-about { --ih-h: 640px; --ih-pos: 55% 40%; }
+
+/* let the photo read above the title */
+@media (min-width: 861px) {
+  .pg-drop .page-head, .pg-feed .page-head { padding-top: 150px; }
+  .pg-upd .page-head { padding-top: 230px; }
+  .pg-about .about-hero { padding-top: 250px; }
+}
+@media (max-width: 860px) {
+  .ih { height: var(--ih-hm, 420px); }
+  .pg-drop  { --ih-hm: 400px; --ih-pos: 22% 12%; }
+  .pg-feed  { --ih-hm: 400px; --ih-pos: 36% 50%; }
+  .pg-upd   { --ih-hm: 440px; --ih-pos: 64% 0%; }
+  .pg-about { --ih-hm: 440px; --ih-pos: 58% 40%; }
+  .pg-drop .page-head, .pg-feed .page-head { padding-top: 120px; }
+  .pg-upd .page-head { padding-top: 170px; }
+  .pg-about .about-hero { padding-top: 180px; }
+}

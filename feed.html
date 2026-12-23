@@ -25,6 +25,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/site.css?v=6">
+  <link rel="stylesheet" href="v7-inner.css?v=1">
   <style>
     /* dec 22 draft: 1-line description per feed tile, sits above the platform label */
     .feed-page .tile .t-cap { position: absolute; left: 14px; right: 14px; bottom: 54px; z-index: 2; font-family: var(--mono); font-size: 12px; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; color: #d9d9d6; }
@@ -32,7 +33,14 @@
     @media (max-width: 720px) { .feed-page .tile .t-cap { left: 10px; right: 10px; bottom: 46px; font-size: 10.5px; letter-spacing: 0.06em; } }
   </style>
 </head>
-<body class="inner feed-page">
+<body class="inner feed-page has-ih pg-feed">
+  <!-- inner page header -->
+  <div class="ih" aria-hidden="true">
+    <picture>
+      <source type="image/webp" srcset="assets/headers/hdr-feed-stairwell-1200.webp 1200w, assets/headers/hdr-feed-stairwell-2400.webp 2400w" sizes="100vw">
+      <img src="assets/headers/hdr-feed-stairwell-2400.jpg" srcset="assets/headers/hdr-feed-stairwell-1200.jpg 1200w, assets/headers/hdr-feed-stairwell-2400.jpg 2400w" sizes="100vw" alt="" decoding="async" fetchpriority="high">
+    </picture>
+  </div>
   <div class="frame" aria-hidden="true">
     <span class="corner tl"></span><span class="corner tr"></span>
     <span class="corner bl"></span><span class="corner br"></span>
