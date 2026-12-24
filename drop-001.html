@@ -33,6 +33,30 @@
     .drop-page .drop-pieces { padding-top: 40px; }
     @media (max-width: 720px) { .drop-page .alerts-bar { margin-top: 22px; } .drop-page .drop-pieces { padding-top: 32px; } }
   </style>
+  <style>
+    /* dec 24: pure minimal drop 001 manifest */
+    .drop-page .drop-pieces { padding-top: 56px; padding-bottom: 72px; }
+    .mn-list { border-top: 1px solid #1f1f1f; }
+    .mn-row { display: grid; grid-template-columns: 72px 200px minmax(0, 1fr) auto; align-items: baseline; gap: 24px; padding: 34px 4px; border-bottom: 1px solid #1f1f1f; }
+    .mn-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .18em; color: #7d7d79; }
+    .mn-name { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 600; font-size: 40px; line-height: .95; letter-spacing: .04em; text-transform: uppercase; color: #f2f2f0; }
+    .mn-spec { font-size: 15px; line-height: 1.5; color: #9a9a96; }
+    .mn-count { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: #c8c8c4; white-space: nowrap; text-align: right; }
+    .mn-close { margin: 36px 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #7d7d79; line-height: 1.7; }
+    @media (max-width: 960px) {
+      .mn-row { grid-template-columns: 56px 150px minmax(0, 1fr) auto; gap: 18px; }
+      .mn-name { font-size: 34px; }
+    }
+    @media (max-width: 720px) {
+      .drop-page .drop-pieces { padding-top: 40px; padding-bottom: 56px; }
+      .mn-row { grid-template-columns: 36px minmax(0, 1fr) auto; grid-template-areas: "num name count" "num spec spec"; row-gap: 6px; column-gap: 12px; padding: 24px 2px; }
+      .mn-num { grid-area: num; }
+      .mn-name { grid-area: name; font-size: 32px; }
+      .mn-spec { grid-area: spec; font-size: 13.5px; }
+      .mn-count { grid-area: count; }
+      .mn-close { margin-top: 28px; font-size: 11px; letter-spacing: .1em; }
+    }
+  </style>
 </head>
 <body class="inner drop-page has-ih pg-drop">
   <!-- inner page header -->
@@ -56,7 +80,7 @@
     <div class="page-main">
     <!-- drop 001 -->
     <section class="sec page-sec" id="drop" aria-labelledby="drop-h">
-      <header class="sec-head page-head"><h1 id="drop-h">drop 001</h1><span class="aside">limited run</span></header>
+      <header class="sec-head page-head"><h1 id="drop-h">drop 001</h1><span class="aside">limited run · first release</span></header>
     </section>
 
     <div class="alerts-bar">
@@ -78,21 +102,13 @@
       </div>
     </div>
 
-    <section class="sec page-sec drop-pieces" aria-label="drop 001 pieces">
-      <div class="cards">
-        <article class="card">
-          <div class="card-art"><span class="stage-corner tl"></span><span class="stage-corner tr"></span><span class="stage-corner bl"></span><span class="stage-corner br"></span><img src="assets/patches/01_blade_blk.png" alt="The Blade: die-cut dagger patch" width="367" height="1177"></div>
-          <div class="card-b"><h3>the blade</h3><span class="mono">die-cut · 1.3 × 4 in</span></div>
-        </article>
-        <article class="card">
-          <div class="card-art wide"><span class="stage-corner tl"></span><span class="stage-corner tr"></span><span class="stage-corner bl"></span><span class="stage-corner br"></span><img src="assets/patches/02_tab_blk.png" alt="The Tab: Hostile Procurement brand tab" width="1500" height="450"></div>
-          <div class="card-b"><h3>the tab</h3><span class="mono">5 × 1.5 in</span></div>
-        </article>
-        <article class="card">
-          <div class="card-art"><span class="stage-corner tl"></span><span class="stage-corner tr"></span><span class="stage-corner bl"></span><span class="stage-corner br"></span><img src="assets/patches/03_asset_recovery_blk.png" alt="Asset Recovery: reticle brackets around a dagger" width="900" height="900"></div>
-          <div class="card-b"><h3>asset recovery</h3><span class="mono">3 × 3 in</span></div>
-        </article>
+    <section class="sec page-sec drop-pieces" aria-label="drop 001 lineup">
+      <div class="mn-list">
+        <div class="mn-row"><span class="mn-num">01</span><span class="mn-name">tees</span><span class="mn-spec">Heavyweight jet-black cotton · Screenprint</span><span class="mn-count">03 styles</span></div>
+        <div class="mn-row"><span class="mn-num">02</span><span class="mn-name">patches</span><span class="mn-spec">Hook-back morale patches</span><span class="mn-count">03 styles</span></div>
+        <div class="mn-row"><span class="mn-num">03</span><span class="mn-name">slaps</span><span class="mn-spec">Weatherproof die-cut matte vinyl</span><span class="mn-count">04 styles</span></div>
       </div>
+      <p class="mn-close">10 pieces total · Limited first run · Waitlist gets 24-hour early access.</p>
     </section>
     </div>
 
