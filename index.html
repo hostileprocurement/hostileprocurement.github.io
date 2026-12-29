@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Hostile Procurement</title>
+  <title>Hostile Procurement — Tactical Lifestyle Brand &amp; Limited-Run Gear</title>
   <meta name="description" content="Hostile Procurement is a tactical lifestyle brand and limited-run gear house. We make patches, slaps and gear, and the edits that carry them.">
   <link rel="canonical" href="https://hostileprocurement.com/">
   <meta property="og:site_name" content="Hostile Procurement">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hostileprocurement.com/">
-  <meta property="og:title" content="Hostile Procurement">
+  <meta property="og:title" content="Hostile Procurement — Tactical Lifestyle Brand &amp; Limited-Run Gear">
   <meta property="og:description" content="Hostile Procurement is a tactical lifestyle brand and limited-run gear house. We make patches, slaps and gear, and the edits that carry them.">
   <meta property="og:image" content="https://hostileprocurement.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hostile Procurement HP monogram with the wordmark and HOSTIS · PRAEDA">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Hostile Procurement">
+  <meta name="twitter:title" content="Hostile Procurement — Tactical Lifestyle Brand &amp; Limited-Run Gear">
   <meta name="twitter:description" content="Hostile Procurement is a tactical lifestyle brand and limited-run gear house. We make patches, slaps and gear, and the edits that carry them.">
   <meta name="twitter:image" content="https://hostileprocurement.com/assets/og-card.png">
   <meta name="theme-color" content="#070707">
@@ -39,12 +39,52 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Hostile Procurement",
+    "alternateName": "hostileprocurement.com",
+    "url": "https://hostileprocurement.com/"
+  }
+  </script>
+  <script>
+    /* dec 29: remember utm_source / utm_medium / utm_campaign for this visit so attribution survives page-to-page clicks */
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+          var v = (q.get(k) || "").trim();
+          if (v) sessionStorage.setItem("hp_" + k, v.slice(0, 200));
+        });
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="v2 v2c3">
   <div class="media" aria-hidden="true">
-    <video class="media-video" autoplay muted loop playsinline preload="auto" poster="assets/hp_hero_slowmo_loop_poster.jpg">
-      <source src="assets/hp_hero_slowmo_loop.mp4" type="video/mp4">
-    </video>
+    <video class="media-video" autoplay muted loop playsinline preload="metadata" poster="assets/hp_hero_slowmo_loop_poster.jpg" data-src-desktop="assets/hp_hero_slowmo_loop.mp4" data-src-mobile="assets/hp_hero_slowmo_loop_mobile.mp4"></video>
+    <script>
+      /* dec 29: phones (<=768px), data saver, and prefers-reduced-data get the lighter mobile loop with preload=metadata (poster shows first); wider screens keep the full loop with preload=auto */
+      (function () {
+        var v = document.querySelector(".media-video");
+        if (!v) return;
+        var light = false;
+        try {
+          light = window.matchMedia("(max-width: 768px)").matches
+            || window.matchMedia("(prefers-reduced-data: reduce)").matches
+            || !!(navigator.connection && navigator.connection.saveData);
+        } catch (e) {}
+        v.preload = light ? "metadata" : "auto";
+        var s = document.createElement("source");
+        s.type = "video/mp4";
+        s.src = light ? v.getAttribute("data-src-mobile") : v.getAttribute("data-src-desktop");
+        v.appendChild(s);
+        v.load();
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      })();
+    </script>
+    <noscript><video class="media-video" autoplay muted loop playsinline preload="metadata" poster="assets/hp_hero_slowmo_loop_poster.jpg"><source src="assets/hp_hero_slowmo_loop_mobile.mp4" type="video/mp4"></video></noscript>
     <div class="media-grade"></div>
   </div>
 
@@ -65,7 +105,7 @@
 
   <main class="hero">
     <div class="hero-copy">
-      <img class="lockup" src="assets/hp_dagger_lockup.png" alt="Hostile Procurement: dagger over the wordmark, HOSTIS · PRAEDA" width="2580" height="2674">
+      <img class="lockup" src="assets/hp_dagger_lockup_web.png" alt="Hostile Procurement: dagger over the wordmark, HOSTIS · PRAEDA" width="640" height="663">
       <h1><span>procurement</span> <span>in progress.</span></h1>
       <p class="sub">drop 001 waitlist. 24-hour early access.</p>
       <div class="alerts" data-alerts>
@@ -142,6 +182,16 @@
           if (!window.fetch || !window.FormData) { form.submit(); return; }
           busy = true; button.disabled = true; set("", "");
           var data = new FormData(form); data.set("email_address", v);
+          /* dec 29: pass signup attribution to kit custom fields */
+          try {
+            ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+              var a = "";
+              try { a = sessionStorage.getItem("hp_" + k) || ""; } catch (e) {}
+              if (!a) a = (new URLSearchParams(location.search).get(k) || "").trim().slice(0, 200);
+              if (a) data.set("fields[" + k + "]", a);
+            });
+            data.set("fields[signup_page]", location.pathname || "/");
+          } catch (e) {}
           var navigating = false;
           fetch(form.action, { method: "POST", body: data, headers: { "Accept": "application/json" } })
             .then(function (r) { return r.json(); })

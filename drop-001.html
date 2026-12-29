@@ -56,7 +56,24 @@
       .mn-count { grid-area: count; }
       .mn-close { margin-top: 28px; font-size: 11px; letter-spacing: .1em; }
     }
+    /* dec 29: keep 01-03 clear of the left frame line on phones */
+    @media (max-width: 720px) {
+      .drop-page .mn-row { padding-left: 12px; padding-right: 12px; }
+      .drop-page .mn-close { padding-left: 12px; padding-right: 12px; }
+    }
   </style>
+  <script>
+    /* dec 29: remember utm_source / utm_medium / utm_campaign for this visit so attribution survives page-to-page clicks */
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+          var v = (q.get(k) || "").trim();
+          if (v) sessionStorage.setItem("hp_" + k, v.slice(0, 200));
+        });
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="inner drop-page has-ih pg-drop">
   <!-- inner page header -->
@@ -108,7 +125,7 @@
         <div class="mn-row"><span class="mn-num">02</span><span class="mn-name">patches</span><span class="mn-spec">Hook-back morale patches</span><span class="mn-count">03 styles</span></div>
         <div class="mn-row"><span class="mn-num">03</span><span class="mn-name">slaps</span><span class="mn-spec">Weatherproof die-cut matte vinyl</span><span class="mn-count">04 styles</span></div>
       </div>
-      <p class="mn-close">10 pieces total · Limited first run · Waitlist gets 24-hour early access.</p>
+      <p class="mn-close">10 designs · Limited first run · Waitlist gets 24-hour early access.</p>
     </section>
     </div>
 
@@ -151,6 +168,16 @@
           if (!window.fetch || !window.FormData) { form.submit(); return; }
           busy = true; button.disabled = true; set("", "");
           var data = new FormData(form); data.set("email_address", v);
+          /* dec 29: pass signup attribution to kit custom fields */
+          try {
+            ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+              var a = "";
+              try { a = sessionStorage.getItem("hp_" + k) || ""; } catch (e) {}
+              if (!a) a = (new URLSearchParams(location.search).get(k) || "").trim().slice(0, 200);
+              if (a) data.set("fields[" + k + "]", a);
+            });
+            data.set("fields[signup_page]", location.pathname || "/");
+          } catch (e) {}
           var navigating = false;
           fetch(form.action, { method: "POST", body: data, headers: { "Accept": "application/json" } })
             .then(function (r) { return r.json(); })
