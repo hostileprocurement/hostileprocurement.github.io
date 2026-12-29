@@ -8,6 +8,7 @@
     { key: "drop-001", label: "drop 001", href: "/drop-001.html" },
     { key: "updates",  label: "updates",  href: "/updates.html" },
     { key: "feed",     label: "feed",     href: "/feed.html" },
+    { key: "wallpapers", label: "wallpapers", href: "/wallpapers.html" },
     { key: "about",    label: "about",    href: "/about.html" }
   ];
 
