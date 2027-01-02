@@ -128,6 +128,15 @@
           box.classList.remove("is-sent", "is-error");
           if (state) box.classList.add(state);
           status.textContent = msg || "";
+          if (state === "is-sent") {
+            var pack = document.createElement("a");
+            pack.className = "alerts-pack";
+            pack.href = "/assets/wallpapers/hp-wallpaper-pack-001.zip";
+            pack.setAttribute("download", "hp-wallpaper-pack-001.zip");
+            pack.textContent = "download free wallpaper pack ↓";
+            pack.style.cssText = "display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:10px 0 0;padding:12px 14px;border:1px solid #f2f2f0;background:rgba(7,7,7,.85);color:#f2f2f0;font-size:13px;line-height:1.5;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px;";
+            status.appendChild(pack);
+          }
         }
         form.addEventListener("submit", function (e) {
           e.preventDefault();
@@ -151,7 +160,7 @@
           fetch(form.action, { method: "POST", body: data, headers: { "Accept": "application/json" } })
             .then(function (r) { return r.json(); })
             .then(function (j) {
-              if (j && j.status === "success") { set("is-sent", MSG.sent); input.value = ""; return; }
+              if (j && j.status === "success") { try { localStorage.setItem("hp_waitlist", "1"); } catch (err) {} set("is-sent", MSG.sent); input.value = ""; return; }
               if (j && j.status === "quarantined" && j.url) { navigating = true; window.location.href = j.url; return; }
               var fields = (j && j.errors && j.errors.fields) || [];
               if (fields.indexOf("email_address") !== -1) { set("is-error", MSG.invalid); return; }
