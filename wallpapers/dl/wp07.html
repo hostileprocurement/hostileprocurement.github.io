@@ -2,6 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    (function () {
+      var unlocked = false;
+      try { unlocked = localStorage.getItem("hp_waitlist") === "1"; } catch (e) {}
+      if (!unlocked) location.replace("/wallpapers.html");
+      window.addEventListener("pageshow", function (e) {
+        if (!e.persisted) return;
+        var saved = false;
+        try { saved = localStorage.getItem("hp_waitlist") === "1"; } catch (err) {}
+        if (!saved) location.replace("/wallpapers.html");
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>WP 07 k9 nvg — Hostile Procurement</title>
   <meta name="description" content="Save the Hostile Procurement WP 07 k9 nvg phone wallpaper. Tap, then hold to save.">
